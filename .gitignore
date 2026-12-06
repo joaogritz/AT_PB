@@ -1,0 +1,6 @@
+dados/
+resultados/saida_*.txt
+saida.txt
+relatorio.txt
+__pycache__/
+*.db

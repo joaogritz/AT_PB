@@ -1,0 +1,11 @@
+=== RELATÓRIO SENTINELA ===
+Taxa desejada de alarmes falsos: 0.10%
+Bits do filtro (m): 28755176   Funções de hash (k): 10
+Memória do filtro: 3.43 MB (arquivo histórico: 24.80 MB)
+Tempo para processar o histórico: 21.02 s
+Tempo para executar as consultas: 5.60 s
+Consultas processadas: 500000
+Dispensadas da verificação definitiva: 249742
+Verificações definitivas realizadas: 250258
+Alarmes falsos: 258
+Taxa observada de alarmes falsos: 0.103%
