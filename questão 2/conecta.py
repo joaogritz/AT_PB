@@ -4,12 +4,14 @@ from union_find import UnionFind
 
 
 def ler_rede(caminho):
+    # Lê todos os números do arquivo, ignorando linhas em branco e espaços extras
     with open(caminho) as f:
-        n, m = map(int, f.readline().split())
-        arestas = []
-        for _ in range(m):
-            u, v, w = map(int, f.readline().split())
-            arestas.append([w, u, v])           # custo primeiro, para ordenar por ele
+        numeros = list(map(int, f.read().split()))
+    n, m = numeros[0], numeros[1]
+    arestas = []
+    for i in range(2, 2 + 3 * m, 3):
+        u, v, w = numeros[i], numeros[i + 1], numeros[i + 2]
+        arestas.append([w, u, v])               # custo primeiro, para ordenar por ele
     return n, arestas
 
 
@@ -51,7 +53,7 @@ def montar_relatorio(n, arestas, resultado, custo_total, uf):
     if uf.grupos == 1:
         custo_todas = sum(a[0] for a in arestas)
         economia = custo_todas - custo_total
-        percentual = f"{economia / custo_todas * 100:.2f}".replace(".", ",")
+        percentual = f"{economia / custo_todas * 100 if custo_todas else 0:.2f}".replace(".", ",")
         linhas += [f"Custo de todas as conexões: {custo_todas}",
                    f"Economia obtida: {economia}",
                    f"Economia percentual: {percentual}%", "",

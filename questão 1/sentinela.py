@@ -21,15 +21,17 @@ def ler_ids(caminho):
 
 def criar_banco(caminho_db, caminho_historico):
     if os.path.exists(caminho_db):
-        return
+        os.remove(caminho_db)
     con = sqlite3.connect(caminho_db)
     con.execute("CREATE TABLE historico (id TEXT PRIMARY KEY)")
-    con.executemany("INSERT INTO historico VALUES (?)", ((i,) for i in ler_ids(caminho_historico)))
+    con.executemany("INSERT OR IGNORE INTO historico VALUES (?)", ((i,) for i in ler_ids(caminho_historico)))
     con.commit()
     con.close()
 
 
 def executar(historico, consultas, n, taxa, db, saida, relatorio, ids_avulsos=None):
+    if n is None:
+        n = sum(1 for _ in ler_ids(historico))
     criar_banco(db, historico)
     con = sqlite3.connect(db)
 
@@ -97,7 +99,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--historico", default="dados/historico.txt")
     ap.add_argument("--consultas", default="dados/consultas.txt")
-    ap.add_argument("--n", type=int, default=2_000_000, help="quantidade esperada de registros")
+    ap.add_argument("--n", type=int, default=None, help="quantidade esperada de registros (padrão: linhas do histórico)")
     ap.add_argument("--taxa", type=float, default=0.01, help="taxa desejada de alarmes falsos (0.01 = 1%%)")
     ap.add_argument("--db", default="dados/historico.db")
     ap.add_argument("--saida", default="saida.txt")

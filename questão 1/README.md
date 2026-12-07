@@ -33,14 +33,14 @@ Parâmetros de `sentinela.py` (nada precisa ser alterado no código):
 |---|---|---|
 | `--historico` | `dados/historico.txt` | arquivo com os identificadores históricos |
 | `--consultas` | `dados/consultas.txt` | arquivo com os identificadores a consultar |
-| `--n` | `2000000` | quantidade esperada de registros |
+| `--n` | linhas do histórico | quantidade esperada de registros |
 | `--taxa` | `0.01` | taxa desejada de alarmes falsos |
-| `--db` | `dados/historico.db` | banco SQLite (criado automaticamente na primeira execução) |
+| `--db` | `dados/historico.db` | banco SQLite (recriado a cada execução a partir do histórico) |
 | `--saida` | `saida.txt` | classificação de cada consulta |
 | `--relatorio` | `relatorio.txt` | relatório de métricas |
 | `--id` | | consulta um id avulso (pode repetir) |
 
-Se você trocar o arquivo de histórico, apague `dados/historico.db` para o banco ser recriado.
+Para usar outros arquivos, basta passar `--historico` e `--consultas`; o banco e o `--n` se ajustam sozinhos.
 
 ## Resultados (2.000.000 de registros e 500.000 consultas, sendo 50% conhecidas)
 
