@@ -1,0 +1,36 @@
+=== CONECTA BRASIL ===
+
+Municípios analisados: 20
+Conexões disponíveis: 40
+
+Conexões selecionadas:
+
+3 - 4 | Custo: 4
+11 - 9 | Custo: 12
+16 - 17 | Custo: 66
+7 - 9 | Custo: 115
+17 - 13 | Custo: 162
+14 - 20 | Custo: 164
+2 - 1 | Custo: 258
+9 - 8 | Custo: 270
+18 - 15 | Custo: 301
+19 - 16 | Custo: 349
+17 - 14 | Custo: 391
+15 - 16 | Custo: 465
+1 - 4 | Custo: 611
+2 - 6 | Custo: 739
+3 - 5 | Custo: 740
+9 - 10 | Custo: 769
+12 - 11 | Custo: 882
+
+----------------------------
+
+Total de conexões: 17
+Custo total: 6298
+
+Situação: PROJETO INVIÁVEL
+Não é possível conectar todos os municípios. Grupos isolados: 3
+
+Grupo 1: 1, 2, 3, 4, 5, 6
+Grupo 2: 7, 8, 9, 10, 11, 12
+Grupo 3: 13, 14, 15, 16, 17, 18, 19, 20

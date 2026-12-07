@@ -1,0 +1,6 @@
+dados/
+resultados/saida_*.txt
+!resultados/saida_desconectada.txt
+resultados/historico_*.txt
+historico.txt
+__pycache__/
